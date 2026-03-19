@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNTAX | The Future of Execution</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Mono&family=Inter:wght@300;600;900&display=swap');
+
+        :root {
+            --primary: #00ff7f;
+            --primary-glow: rgba(0, 255, 127, 0.4);
+            --bg: #000000;
+        }
+
+        * {
+            margin: 0; padding: 0; box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 2000px;
+        }
+
+        /* --- ASCENDED CYBER GRID BACKGROUND --- */
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 127, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 127, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            transform: rotateX(45deg);
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 500px; }
+        }
+
+        .aura {
+            position: fixed;
+            top: 50%; left: 50%;
+            width: 80vw; height: 80vh;
+            background: radial-gradient(circle, rgba(0, 255, 127, 0.15) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            filter: blur(100px);
+        }
+
+        /* --- MAIN WRAPPER --- */
+        .container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            width: 85%;
+            max-width: 1400px;
+            gap: 60px;
+            align-items: center;
+            z-index: 10;
+        }
+
+        /* --- LEFT SIDE: BRANDING --- */
+        .brand-section {
+            animation: fadeIn 1s ease-out;
+        }
+
+        .badge-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .pill {
+            background: rgba(0, 255, 127, 0.1);
+            border: 1px solid rgba(0, 255, 127, 0.3);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Space Mono', monospace;
+        }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 8vw;
+            line-height: 0.8;
+            margin-bottom: 15px;
+            background: linear-gradient(180deg, #fff 40%, #555 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -5px;
+            filter: drop-shadow(0 0 30px var(--primary-glow));
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: #888;
+            max-width: 500px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            font-weight: 300;
+            border-left: 2px solid var(--primary);
+            padding-left: 20px;
+        }
+
+        .btn-discord {
+            display: inline-block;
+            background: #fff;
+            color: #000;
+            padding: 22px 60px;
+            text-decoration: none;
+            font-weight: 900;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0% 100%);
+        }
+
+        .btn-discord:hover {
+            background: var(--primary);
+            color: #000;
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 20px 50px var(--primary-glow);
+        }
+
+        /* --- RIGHT SIDE: SHOWCASE --- */
+        .showcase-area {
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateY(-20deg) rotateX(10deg);
+            transition: 0.5s ease;
+        }
+
+        .showcase-area:hover {
+            transform: rotateY(-5deg) rotateX(2deg);
+        }
+
+        .img-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 127, 0.2);
+            box-shadow: 40px 40px 80px rgba(0,0,0,0.8);
+        }
+
+        .main-img {
+            width: 100%;
+            display: block;
+            background: #000;
+        }
+
+        .scan-line {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--primary);
+            box-shadow: 0 0 15px var(--primary);
+            animation: scan 4s linear infinite;
+            z-index: 5;
+        }
+
+        @keyframes scan {
+            0% { top: 0; opacity: 0; }
+            50% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .stat-card {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 127, 0.3);
+            padding: 15px 20px;
+            border-radius: 4px;
+            z-index: 20;
+            animation: float 4s ease-in-out infinite;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .s1 { top: -20px; right: -20px; }
+        .s2 { bottom: 40px; left: -40px; animation-delay: 2s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateZ(40px); }
+            50% { transform: translateY(-15px) translateZ(60px); }
+        }
+
+        .stat-val { display: block; font-size: 1.2rem; font-weight: 900; color: #fff; }
+        .stat-lbl { font-size: 0.55rem; color: var(--primary); letter-spacing: 1px; text-transform: uppercase; }
+
+        /* --- FOOTER SECTION --- */
+        .footer-container {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 100;
+        }
+
+        .status-bar {
+            display: flex;
+            gap: 40px;
+            padding: 12px 35px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 100px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 15px;
+        }
+
+        .status-item { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; color: #888; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .dot { width: 6px; height: 6px; background: #00ff00; border-radius: 50%; box-shadow: 0 0 10px #00ff00; }
+
+        .copyright {
+            font-size: 0.65rem;
+            color: rgba(255, 255, 255, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-family: 'Space Mono', monospace;
+        }
+
+        @media (max-width: 1100px) {
+            .container { grid-template-columns: 1fr; text-align: center; }
+            h1 { font-size: 15vw; }
+            .showcase-area { display: none; }
+            .tagline { border-left: none; padding-left: 0; margin: 0 auto 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+    <div class="aura"></div>
+
+    <main class="container">
+        <section class="brand-section">
+            <div class="badge-row">
+                <span class="pill">BETA 1.0.4</span>
+                <span class="pill" style="color: #00ff7f; border-color: #00ff7f44;">SYSTEM: LIVE</span>
+            </div>
+            
+            <h1>SYNTAX</h1>
+            <p class="tagline">
+                Experience the pinnacle of execution. <b>V2</b> delivers unmatched stability, 
+                blazing fast speeds, and a 100% undetected environment for the next generation.
+            </p>
+
+            <div>
+                <a href="https://discord.gg/yourinvite" class="btn-discord">Join The Discord</a>
+            </div>
+        </section>
+
+        <section class="showcase-area">
+            <div class="stat-card s1">
+                <span class="stat-val">100%</span>
+                <span class="stat-lbl">Undetected Rate</span>
+            </div>
+
+            <div class="img-container">
+                <div class="scan-line"></div>
+                <img src="executor.png" alt="Executor Interface" class="main-img" onerror="this.src=''; this.alt='Please save executor.png in this folder!'; this.style.color='#00ff7f'; this.style.padding='100px';">
+            </div>
+
+            <div class="stat-card s2">
+                <span class="stat-val">FREE</span>
+                <span class="stat-lbl">No Key System</span>
+            </div>
+        </section>
+    </main>
+
+    <div class="footer-container">
+        <footer class="status-bar">
+            <div class="status-item"><div class="dot"></div> Undetected</div>
+            <div class="status-item"><div class="dot" style="background: #0088ff; box-shadow: 0 0 10px #0088ff;"></div> Virus Free</div>
+            <div class="status-item" style="color: #00ff7f;"><span style="margin-right: 5px;">●</span> Live Status</div>
+        </footer>
+        <div class="copyright">CopyRight 2026: Syntax Development</div>
+    </div>
+
+</body>
+</html>
